@@ -129,15 +129,54 @@ input[type=range]{width:100%;accent-color:var(--lime);height:38px;margin:0}
 .account b{color:var(--ink);font-family:var(--display)}
 .pill{font:700 13px var(--display);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
 .pill:hover{border-color:rgba(255,255,255,.25)}
-dialog{background:#15131f;color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:24px;width:min(420px,92vw);box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
+.switch{font-size:13.5px}
+/* Agnes AI */
+.agnes-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font:700 13px var(--display);cursor:pointer;
+  background:rgba(139,107,255,.14);border:1px solid rgba(139,107,255,.45);color:#cbbdff;transition:.2s}
+.agnes-pill:hover{border-color:rgba(139,107,255,.8)}
+.agnes-pill i{width:8px;height:8px;border-radius:50%;background:var(--missed);flex:none}
+.agnes-pill[data-state="ready"] i{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.agnes-pill[data-state="error"] i{background:var(--orange)}
+.by{display:inline-block;vertical-align:3px;margin-left:6px;font:700 10.5px var(--display);text-transform:uppercase;letter-spacing:.06em;
+  padding:3px 8px;border-radius:999px;background:rgba(139,107,255,.18);color:#cbbdff}
+.by.plain{background:rgba(255,255,255,.07);color:var(--muted)}
+.agnes-head{margin:0 0 10px;font:700 16px/1.35 var(--display);color:#e3dbff}
+.cta{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.skel{list-style:none;margin-left:-20px}
+.skel span{display:block;height:12px;border-radius:6px;margin:10px 0;
+  background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(139,107,255,.25),rgba(255,255,255,.05));background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.thinking{color:#cbbdff;font-size:13.5px;margin:2px 0 4px}
+.askAgnes{margin-top:12px;padding:16px;border-radius:18px;background:rgba(139,107,255,.07);border:1px solid rgba(139,107,255,.3)}
+.askAgnes h3{font:800 18px var(--display);margin:0 0 10px;letter-spacing:-.02em}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;margin-bottom:10px}
+.chat:empty{display:none}
+.msg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:var(--lime);color:var(--bg);border-bottom-right-radius:5px}
+.msg.agnes{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.err{align-self:flex-start;background:rgba(255,79,163,.1);border:1px solid rgba(255,79,163,.4);color:#ffb3d6}
+.msg.typing::after{content:"●●●";letter-spacing:2px;opacity:.6;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.chatForm{display:flex;gap:8px}
+.chatForm input{flex:1;min-width:0;font:15px var(--sans);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:999px;padding:11px 16px}
+.chatForm input:focus{border-color:rgba(139,107,255,.7);outline:none}
+.chatForm .btn{padding:10px 20px}
+.suggest{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.suggest button{font:600 12.5px var(--sans);color:#cbbdff;background:rgba(139,107,255,.1);border:1px solid rgba(139,107,255,.35);border-radius:999px;padding:6px 11px;cursor:pointer}
+.suggest button:hover{border-color:rgba(139,107,255,.8)}
+dialog{background:#15131f;color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:24px;width:min(460px,92vw);box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
 dialog::backdrop{background:rgba(5,4,10,.7);backdrop-filter:blur(6px)}
 dialog h2{font:800 28px var(--display);margin:0;letter-spacing:-.03em}
+dialog h2 span{background:linear-gradient(120deg,#8b6bff,#3ee8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 dialog form{display:flex;flex-direction:column;gap:14px}
 dialog .sub{margin:0}
 dialog input{font:15px var(--sans);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:14px;padding:11px 14px;text-transform:none;letter-spacing:0}
-dialog input:focus{border-color:rgba(198,255,61,.5);outline:none}
+dialog input:focus{border-color:rgba(139,107,255,.7);outline:none}
+dialog details summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+dialog details[open] summary{margin-bottom:10px}
+.hint{margin:-6px 0 0;font-size:12.5px;color:var(--muted)}
 .err{margin:0;color:#ff8ac0;font-size:13.5px}
-.switch{font-size:13.5px}
+.okmsg{margin:0;color:var(--lime);font-size:13.5px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%;background:none;border:0}
 </style>
 </head>
@@ -147,10 +186,11 @@ dialog input:focus{border-color:rgba(198,255,61,.5);outline:none}
 <header class="top">
   <div>
     <h1>swar<span>ai</span></h1>
-    <p class="sub">Sing or play. See exactly where you drifted. Run it back.</p>
+    <p class="sub">Sing or play. See exactly where you drifted. Get coached by Agnes AI. Run it back.</p>
   </div>
   <div class="topright">
   <span class="account" id="account" hidden></span>
+  <button class="agnes-pill" id="agnesPill" type="button" data-state="off"><i></i><span id="agnesPillText">Agnes AI · connect</span></button>
   <span class="streak" id="streak" hidden></span>
   <div class="seg" role="tablist" aria-label="What are you practising?">
     <button role="tab" id="tabVoice" aria-selected="true">Voice</button>
@@ -225,9 +265,15 @@ dialog input:focus{border-color:rgba(198,255,61,.5);outline:none}
   <div class="stats" id="stats"></div>
   <div class="chips" id="chips"></div>
   <div class="feedback">
-    <section><h3>What to work on</h3><ul id="tips"></ul></section>
-    <section><h3>Next 10 minutes</h3><ol id="plan"></ol></section>
+    <section><h3>What to work on <span class="by" id="tipsBy"></span></h3><p class="agnes-head" id="agnesHeadline" hidden></p><ul id="tips"></ul><div class="cta" id="agnesCta" hidden></div></section>
+    <section><h3>Next 10 minutes <span class="by" id="planBy"></span></h3><ol id="plan"></ol></section>
   </div>
+  <section class="askAgnes" id="askAgnes" hidden aria-label="Ask Agnes AI about this take">
+    <h3>Ask Agnes <span class="by">Agnes AI</span></h3>
+    <div class="chat" id="chatLog" aria-live="polite"></div>
+    <form class="chatForm" id="chatForm"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Ask about this take, e.g. how do I stop going flat?" aria-label="Your question for Agnes"><button class="btn primary" id="chatSend" type="submit">Ask</button></form>
+    <div class="suggest" id="chatSuggest"></div>
+  </section>
   <div class="actions">
     <button class="btn ghost" id="loopWeak" hidden></button>
     <button class="btn primary" id="again">Run it back</button>
@@ -246,8 +292,29 @@ dialog input:focus{border-color:rgba(198,255,61,.5);outline:none}
     <p class="sub switch"><span id="authSwitchText">New here?</span> <button type="button" class="link" id="authSwitch">Create an account</button></p>
   </form>
 </dialog>
+<dialog id="agnesDialog" aria-labelledby="agnesTitle">
+  <form id="agnesForm" novalidate>
+    <h2 id="agnesTitle"><span>Agnes AI</span> coach</h2>
+    <p class="sub">Agnes reads your note-by-note results after every take, coaches you like a teacher would, and answers your questions. Your audio never leaves this device; only the scores are sent.</p>
+    <label class="field">Agnes API key<input id="agnesKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key from platform.agnes-ai.com"></label>
+    <p class="hint">Saved in this browser only. Fine for personal practice, but never publish a page with your key inside it.</p>
+    <label class="field">Model<select id="agnesModel">
+      <option value="agnes-2.5-flash">Agnes 2.5 Flash (recommended)</option>
+      <option value="agnes-1.5-flash">Agnes 1.5 Flash (fastest)</option>
+      <option value="agnes-2.0-flash">Agnes 2.0 Flash (older)</option>
+    </select></label>
+    <details><summary>Advanced</summary>
+      <label class="field">API base URL<input id="agnesBase" type="url" spellcheck="false" placeholder="https://apihub.agnes-ai.com/v1"></label>
+      <p class="hint" style="margin-top:6px">Point this at your own server proxy to keep the key off the page. The key field can then stay empty.</p>
+    </details>
+    <p class="err" id="agnesError" role="alert" hidden></p>
+    <p class="okmsg" id="agnesOk" role="status" hidden></p>
+    <div class="actions"><button class="btn primary" type="submit">Save</button><button class="btn ghost" type="button" id="agnesTest">Test connection</button><button class="btn ghost" type="button" id="agnesClose">Close</button></div>
+    <p class="hint"><button type="button" class="link" id="agnesForget">Remove saved key</button></p>
+  </form>
+</dialog>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<p class="foot">Single notes only, no chords. Timing is measured after removing your device's audio delay (use Calibrate for the most accurate timing). Scores are worked out from the measurements; nothing is sent anywhere.</p>
+<p class="foot">Single notes only, no chords. Timing is measured after removing your device's audio delay (use Calibrate for the most accurate timing). Your audio never leaves this device. With Agnes AI connected, only the note-by-note scores are sent to Agnes for coaching.</p>
 </div>
 
 <script>
@@ -743,8 +810,10 @@ function renderResults(res){
     return `<div class="chip" style="--c:${s.c}" title="${s.t}">${r.idx+1} · ${label(r.midi)}<span>${detail}</span></div>`;
   }).join('');
   const phrase=weakestPhrase(res);
-  $('#tips').innerHTML=buildTips(res, state.take).map(t=>`<li>${t}</li>`).join('');
-  $('#plan').innerHTML=buildPlan(res, phrase).map(t=>`<li>${t}</li>`).join('');
+  res.phrase=phrase;
+  resetAgnesChat();
+  if(agnesReady()) requestAgnesCoaching(res);
+  else showMeasuredCoaching(res, null);
   const loop=$('#loopWeak');
   loop.hidden=!phrase;
   if(phrase){ loop.textContent=`Loop the weakest phrase (notes ${phrase.from+1}–${phrase.to+1})`; loop.onclick=()=>practisePhrase(phrase); }
@@ -777,7 +846,7 @@ async function renderHistory(){
     try{
       const points=await api.request(`/progress/history?${qs({melody:currentSong().slug, mode:state.mode,
         instrument:state.mode==='instrument'?$('#inst').value:null, range_start:state.range?.from, range_end:state.range?.to, limit:12})}`);
-      if(ticket===historyRequest) showHistory(points.map(p=>Math.round(p.score)));
+      if(ticket===historyRequest){ lastServerHistory=points.map(p=>Math.round(p.score)); showHistory(lastServerHistory); }
     }catch{}
     return;
   }
@@ -1007,8 +1076,9 @@ async function initBackend(){
       state.range=null; applySongTempo(); resetTake(); loadMelody();
     }
   }catch{ api.online=false; }
+  if(api.online){ try{ const st=await api.request('/agnes/status'); agnes.server = st?.enabled ? st : null; }catch{} }
   if(api.online && api.token){ try{ api.user=await api.request('/auth/me'); }catch{} }
-  renderAccount();
+  renderAccount(); renderAgnesPill();
   await refreshProgress();
 }
 async function refreshProgress(){
@@ -1031,7 +1101,7 @@ function renderAccount(){
 }
 function signOut(expired){
   api.token=null; api.user=null; api.summary=null; store.set(TOKEN_KEY, null);
-  renderAccount(); renderStreak(); renderHistory();
+  renderAccount(); renderStreak(); renderHistory(); renderAgnesPill();
   if(expired) setStatus('Your session expired. Sign in again to keep saving takes.');
 }
 
@@ -1062,8 +1132,9 @@ async function submitAuth(e){
     const data = await api.request(authMode==='signup'?'/auth/register':'/auth/login', {method:'POST', body});
     api.token=data.access_token; api.user=data.user; store.set(TOKEN_KEY, api.token);
     $('#authDialog').close(); $('#authPassword').value='';
-    renderAccount(); await refreshProgress();
-    setStatus(`Signed in as ${data.user.display_name}. Your takes will now be saved to your account.`);
+    renderAccount(); renderAgnesPill(); await refreshProgress();
+    setStatus(`Signed in as ${data.user.display_name}. Your takes will now be saved to your account${agnesServerMode()?' and coached by Agnes AI':''}.`);
+    if(agnesServerMode() && state.result) requestAgnesCoaching(state.result);
   }catch(err){ error(err.message==='offline'?"Can't reach the server.":err.message); }
   finally{ $('#authSubmit').disabled=false; }
 }
@@ -1110,6 +1181,301 @@ async function addWeakNoteInsight(res){
   }catch{}
 }
 
+/* ───────────── Agnes AI coach ─────────────
+   Pitch detection and scoring run here in the browser (Agnes models take text/images, not live audio).
+   Agnes AI reads the measured results and does the coaching: the written feedback, the practice plan
+   and the follow-up chat. It is called through its OpenAI-compatible chat completions endpoint. */
+const AGNES_STORE='swarai.agnes', AGNES_DEFAULT_BASE='https://apihub.agnes-ai.com/v1', AGNES_DEFAULT_MODEL='agnes-2.5-flash';
+// Two ways to reach Agnes:
+//  - server mode: the SwarAI API holds the Agnes key and relays requests (used automatically when available)
+//  - direct mode: this page calls Agnes with a key saved in this browser (for running the file on its own)
+const agnes={cfg:{base:AGNES_DEFAULT_BASE, key:'', model:AGNES_DEFAULT_MODEL, ...store.get(AGNES_STORE, {})}, lastError:null, server:null};
+const agnesServerMode = () => !!agnes.server;
+const agnesReady = () => agnesServerMode() ? !!api.user : !!(agnes.cfg.key || agnes.cfg.base.replace(/\/+$/,'')!==AGNES_DEFAULT_BASE);
+let lastServerHistory=[];
+let agnesTicket=0;
+
+const AGNES_INTRO = `You are Agnes, the AI music coach inside SwarAI, an app for practising sargam, simple raags and easy Western melodies by voice or instrument.
+The browser measured the take; you cannot hear audio. Base every statement on the numbers provided and never invent notes, scores or problems.
+Units: cents (¢) are hundredths of a semitone, negative = flat, positive = sharp. ms is how early (−) or late (+) a note started against the beat.
+Statuses: ok, flat, sharp, late, early, held (a repeated note that was not re-struck), missed (not heard), skipped (after the singer stopped).
+Coach like a warm, direct teacher: specific and practical, encouraging without flattery. Name notes exactly as the data does, e.g. "Ga (note 5)".
+Use riyaz and sargam vocabulary when the note names are sargam. If the take came from the built-in demo singer, say so briefly.`;
+const AGNES_REPORT_PROMPT = AGNES_INTRO + `
+Reply with ONLY a JSON object, no markdown fences, in this shape:
+{"headline": "one-sentence verdict, at most 18 words",
+ "tips": ["2 to 4 items, most important first, each at most 35 words"],
+ "plan": ["exactly 3 practice steps for the next 10 minutes, each starting with the minutes in brackets like (4 min), totalling 10 minutes"]}`;
+const AGNES_CHAT_PROMPT = AGNES_INTRO + `
+Your first coaching report for this take is in the conversation as JSON. Now answer the performer's follow-up questions in plain text:
+at most 120 words, no markdown headings or tables, short paragraphs or a few dashes are fine.
+If a question has nothing to do with music practice, answer in one line and steer back to the practice.`;
+
+function takeSummaryForAgnes(res){
+  const take=state.take, song=currentSong(), lvl=$('#level').selectedOptions[0].text;
+  const who = state.mode==='voice' ? `Voice (${$('#voice').selectedOptions[0].text} range)` : `Instrument: ${$('#inst').selectedOptions[0].text}`;
+  const pct=x=>`${Math.round(x*100)}%`;
+  const h=api.user ? lastServerHistory : (state.history[historyKey()]||[]);
+  const lines=[
+    `Melody: ${song.title}${state.range?` (practising notes ${state.range.from+1}–${state.range.to+1} only)`:''}`,
+    `Performer: ${who}. Level: ${lvl}. Pitch checked: ${isRelative()?'relative (any key)':'absolute (exact pitch)'}. Tempo: ${$('#bpm').value} BPM. Note names: ${$('#names').value}.`,
+    `Tolerance: ±${res.tol.pitch}¢ pitch, ±${res.tol.timing} ms timing. Audio delay: ${take.latencySource}.`,
+    `Setup: reference ${$('#refMode').selectedOptions[0].text.toLowerCase()}; tanpura ${$('#drone').checked?'on':'off'}; beat click ${$('#metro').checked?'on':'off'}.`,
+    take.demo ? 'NOTE: this take came from the built-in demo singer, not a real person.' : null,
+    `Overall score: ${Math.round(res.overall)}/100 (pitch credit ${pct(res.pitchScore)}, timing credit ${pct(res.timeScore)}).`,
+    `Notes heard: ${res.heard}/${res.counted}${res.stoppedEarly?' (stopped early)':''}. In tune: ${pct(res.inTune)}. Average pitch error: ${Math.round(res.pitchAvg)}¢. Overall pitch lean: ${signed(res.bias)}¢.`,
+    `Average timing error: ${res.timingAvg===null?'n/a':`±${Math.round(res.timingAvg)} ms`}. Typical start: ${signed(res.drift)} ms against the beat.`,
+    isRelative() && Math.abs(res.shift)>=.5 ? `Sang/played ${Math.abs(res.shift).toFixed(1)} semitones ${res.shift>0?'higher':'lower'} than the reference key (allowed in relative mode).` : null,
+    res.phrase ? `Weakest 4-note phrase: notes ${res.phrase.from+1}–${res.phrase.to+1}.` : null,
+    h.length ? `Earlier scores on this melody: ${h.join(' → ')}.` : 'No earlier scores on this melody.',
+    'Per note (number · name · status · cents · ms):',
+    ...res.notes.map(r=>`${r.idx+1} · ${label(r.midi)} · ${r.status} · ${r.played?signed(r.err)+'¢':'—'} · ${r.played&&r.dev!==null?signed(r.dev)+' ms':'—'}`),
+  ];
+  return lines.filter(Boolean).join('\n');
+}
+
+function agnesErrorMessage(status, data){
+  const detail=data?.error?.message || data?.message || (typeof data?.detail==='string' ? data.detail : '');
+  if(agnesServerMode()){   // errors come from the SwarAI server's Agnes gateway
+    if(status===401) return 'Your session expired. Sign in again to keep getting coached by Agnes AI.';
+    if(status===503) return 'Agnes AI is not set up on this server yet.';
+    if(detail) return detail;
+  }
+  if(status===401 || status===403) return "Agnes AI didn't accept the API key. Check it in Agnes settings.";
+  if(status===429) return 'Agnes AI rate limit reached (the free tier allows about 20 requests a minute). Wait a moment and try again.';
+  if(status===404) return 'Agnes AI could not find that model or URL. Check the model and base URL in Agnes settings.';
+  return `Agnes AI error ${status}${detail?`: ${String(detail).slice(0,160)}`:''}`;
+}
+function messageText(content){
+  if(typeof content==='string') return content;
+  if(Array.isArray(content)) return content.map(p=>typeof p==='string'?p:p?.text||'').join('');
+  return '';
+}
+async function readSSE(body, onDelta){
+  const reader=body.getReader(), decoder=new TextDecoder(); let buf='', full='';
+  for(;;){
+    const {value, done}=await reader.read();
+    if(done) break;
+    buf+=decoder.decode(value, {stream:true});
+    let nl;
+    while((nl=buf.indexOf('\n'))>=0){
+      const line=buf.slice(0,nl).trim(); buf=buf.slice(nl+1);
+      if(!line.startsWith('data:')) continue;
+      const payload=line.slice(5).trim();
+      if(payload==='[DONE]') return full;
+      try{ const delta=messageText(JSON.parse(payload).choices?.[0]?.delta?.content); if(delta){ full+=delta; onDelta?.(delta); } }catch{}
+    }
+  }
+  return full;
+}
+async function agnesChat(messages, {stream=false, onDelta, maxTokens=900, temperature=.4, timeoutMs=45000}={}){
+  const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(), timeoutMs);
+  const server=agnesServerMode(), headers={'Content-Type':'application/json'};
+  const token = server ? api.token : agnes.cfg.key;
+  if(token) headers.Authorization=`Bearer ${token}`;
+  const base = server ? `${API_BASE}/api/agnes/v1` : agnes.cfg.base.replace(/\/+$/,'');
+  const model = server ? agnes.server.model : agnes.cfg.model;
+  try{
+    let res;
+    try{
+      res=await fetch(`${base}/chat/completions`, {method:'POST', headers, signal:ctrl.signal,
+        body:JSON.stringify({model, messages, temperature, max_tokens:maxTokens, stream})});
+    }catch(err){
+      throw new Error(err.name==='AbortError' ? 'Agnes AI took too long to answer. Try again.'
+        : "Couldn't reach Agnes AI. Check your internet connection. If it keeps failing, your browser may be blocking direct calls; use a server proxy (Agnes settings → Advanced).");
+    }
+    if(!res.ok){
+      const message=agnesErrorMessage(res.status, await res.json().catch(()=>null));
+      if(server && res.status===401) signOut(true);
+      throw new Error(message);
+    }
+    if(stream && res.body && (res.headers.get('content-type')||'').includes('text/event-stream')) return await readSSE(res.body, onDelta);
+    const data=await res.json();
+    const text=messageText(data?.choices?.[0]?.message?.content);
+    if(text && onDelta) onDelta(text);
+    return text;
+  } catch(err){
+    if(err.name==='AbortError') throw new Error('Agnes AI took too long to answer. Try again.');
+    throw err;
+  } finally { clearTimeout(timer); }
+}
+function parseAgnesReport(text){
+  const cleaned=(text||'').replace(/```(?:json)?/gi,'').trim();
+  const a=cleaned.indexOf('{'), b=cleaned.lastIndexOf('}');
+  if(a<0 || b<=a) return null;
+  try{
+    const o=JSON.parse(cleaned.slice(a,b+1));
+    const strings=x=>Array.isArray(x) ? x.filter(v=>typeof v==='string' && v.trim()).map(v=>v.trim().slice(0,400)) : [];
+    const report={headline: typeof o.headline==='string' ? o.headline.trim().slice(0,200) : '', tips:strings(o.tips).slice(0,5), plan:strings(o.plan).slice(0,4)};
+    return report.tips.length && report.plan.length ? report : null;
+  }catch{ return null; }
+}
+
+function fillList(el, items){ el.replaceChildren(...items.map(t=>{ const li=document.createElement('li'); li.textContent=t; return li; })); }
+function setBy(el, text, plain){ el.textContent=text; el.classList.toggle('plain', !!plain); el.hidden=!text; }
+function showAgnesLoading(){
+  const skel=n=>Array.from({length:n},(_,i)=>{ const li=document.createElement('li'); li.className='skel'; const s=document.createElement('span'); s.style.width=`${92-i*14}%`; li.append(s); return li; });
+  const p=document.createElement('p'); p.className='thinking'; p.textContent='Agnes is going through your take…';
+  $('#agnesHeadline').hidden=true; $('#agnesCta').hidden=true;
+  $('#tips').replaceChildren(p, ...skel(3)); $('#plan').replaceChildren(...skel(3));
+  setBy($('#tipsBy'), 'Agnes AI'); setBy($('#planBy'), 'Agnes AI');
+}
+function showAgnesReport(report){
+  $('#agnesHeadline').textContent=report.headline; $('#agnesHeadline').hidden=!report.headline;
+  fillList($('#tips'), report.tips); fillList($('#plan'), report.plan);
+  setBy($('#tipsBy'), 'Agnes AI'); setBy($('#planBy'), 'Agnes AI');
+  $('#agnesCta').hidden=true;
+}
+// Without Agnes the results still show what was measured, clearly labelled, with a way to connect or retry.
+function showMeasuredCoaching(res, error){
+  $('#agnesHeadline').hidden=true;
+  $('#tips').innerHTML=buildTips(res, state.take).map(t=>`<li>${t}</li>`).join('');
+  $('#plan').innerHTML=buildPlan(res, res.phrase).map(t=>`<li>${t}</li>`).join('');
+  setBy($('#tipsBy'), 'from measurements', true); setBy($('#planBy'), 'from measurements', true);
+  const cta=$('#agnesCta'); cta.replaceChildren(); cta.hidden=false;
+  const btn=document.createElement('button'); btn.className='link'; btn.type='button';
+  if(error){
+    cta.append(`Agnes AI couldn't coach this take: ${error} `);
+    btn.textContent='Try again'; btn.onclick=()=>requestAgnesCoaching(res);
+  } else if(agnesServerMode()){
+    cta.append('Want a real coach on this? ');
+    btn.textContent='Sign in to get coached by Agnes AI'; btn.onclick=()=>openAuth('login');
+  } else {
+    cta.append('Want a real coach on this? ');
+    btn.textContent='Connect Agnes AI'; btn.onclick=openAgnesSettings;
+  }
+  cta.append(btn);
+}
+
+async function requestAgnesCoaching(res){
+  const ticket=++agnesTicket;
+  const stale=()=>ticket!==agnesTicket || state.result!==res;
+  showAgnesLoading();
+  const messages=[{role:'system', content:AGNES_REPORT_PROMPT}, {role:'user', content:takeSummaryForAgnes(res)}];
+  try{
+    let text=await agnesChat(messages);
+    let report=parseAgnesReport(text);
+    if(!report && !stale()){   // one polite retry if the reply wasn't the JSON we asked for
+      text=await agnesChat([...messages, {role:'assistant', content:text}, {role:'user', content:'Reply again with only the JSON object described, nothing else.'}]);
+      report=parseAgnesReport(text);
+    }
+    if(stale()) return;
+    if(!report) throw new Error("its reply couldn't be read.");
+    agnes.lastError=null; renderAgnesPill();
+    showAgnesReport(report);
+    openAgnesChat(res, messages[1].content, text, report);
+  }catch(err){
+    if(stale()) return;
+    agnes.lastError=err.message; renderAgnesPill();
+    showMeasuredCoaching(res, err.message);
+  }
+}
+
+/* Ask Agnes: follow-up chat about the current take */
+let chat=null;
+function resetAgnesChat(){ chat=null; $('#askAgnes').hidden=true; $('#chatLog').replaceChildren(); $('#chatSuggest').replaceChildren(); }
+function openAgnesChat(res, summary, reportText, report){
+  chat={res, busy:false, messages:[{role:'system', content:AGNES_CHAT_PROMPT}, {role:'user', content:summary}, {role:'assistant', content:reportText}]};
+  $('#askAgnes').hidden=false;
+  const worst=res.notes.filter(r=>r.status==='flat'||r.status==='sharp').sort((a,b)=>Math.abs(b.err)-Math.abs(a.err))[0];
+  const ideas=[
+    worst ? `Why does ${label(worst.midi)} keep going ${worst.status}?` : 'What should I focus on next?',
+    res.timingAvg!==null && res.timingAvg>res.tol.timing*.7 ? 'How do I fix my timing?' : 'Give me a 2-minute warm-up for this melody',
+    'Explain my score in simple words',
+  ];
+  $('#chatSuggest').replaceChildren(...ideas.map(q=>{ const b=document.createElement('button'); b.type='button'; b.textContent=q; b.onclick=()=>askAgnes(q); return b; }));
+}
+function addBubble(kind, text){
+  const div=document.createElement('div'); div.className=`msg ${kind}`; div.textContent=text;
+  $('#chatLog').append(div); $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+  return div;
+}
+async function askAgnes(question){
+  question=question.trim();
+  if(!chat || chat.busy || !question) return;
+  const current=chat;
+  current.busy=true; $('#chatSend').disabled=true; $('#chatInput').value='';
+  addBubble('me', question);
+  const bubble=addBubble('agnes typing', '');
+  current.messages.push({role:'user', content:question});
+  // keep the take context plus the last few turns
+  const history=[...current.messages.slice(0,3), ...current.messages.slice(3).slice(-10)];
+  let answer='';
+  try{
+    answer=await agnesChat(history, {stream:true, maxTokens:400, temperature:.6, onDelta:d=>{
+      if(chat!==current) return;
+      if(!answer) bubble.classList.remove('typing');
+      answer+=d; bubble.textContent=answer; $('#chatLog').scrollTop=$('#chatLog').scrollHeight;
+    }});
+    if(chat!==current) return;
+    bubble.classList.remove('typing');
+    bubble.textContent=answer.trim() || 'Agnes AI sent an empty answer. Try asking again.';
+    current.messages.push({role:'assistant', content:answer});
+  }catch(err){
+    if(chat!==current) return;
+    bubble.remove(); current.messages.pop();
+    addBubble('err', err.message);
+  }finally{
+    if(chat===current){ current.busy=false; $('#chatSend').disabled=false; $('#chatInput').focus(); }
+  }
+}
+
+/* Agnes settings */
+function renderAgnesPill(){
+  const pill=$('#agnesPill'), ready=agnesReady();
+  if(agnesServerMode()){
+    pill.dataset.state = !ready ? 'off' : agnes.lastError ? 'error' : 'ready';
+    $('#agnesPillText').textContent = !ready ? 'Agnes AI · sign in' : agnes.lastError ? 'Agnes AI · check' : 'Agnes AI';
+    pill.title = !ready ? 'Sign in to get coached by Agnes AI' : agnes.lastError ? `Last problem: ${agnes.lastError}` : `Coaching by ${agnes.server.model}, through this server`;
+    return;
+  }
+  pill.dataset.state = !ready ? 'off' : agnes.lastError ? 'error' : 'ready';
+  $('#agnesPillText').textContent = !ready ? 'Agnes AI · connect' : agnes.lastError ? 'Agnes AI · check' : 'Agnes AI';
+  pill.title = !ready ? 'Connect Agnes AI for coaching' : agnes.lastError ? `Last problem: ${agnes.lastError}` : `Coaching by ${agnes.cfg.model}`;
+}
+function onAgnesPill(){
+  if(!agnesServerMode()) return openAgnesSettings();
+  if(!api.user) return openAuth('login');
+  setStatus(agnes.lastError ? `Agnes AI: ${agnes.lastError}` : `Agnes AI (${agnes.server.model}) is connected through this server and coaches you after every take.`);
+}
+function openAgnesSettings(){
+  $('#agnesKey').value=agnes.cfg.key; $('#agnesModel').value=agnes.cfg.model;
+  $('#agnesBase').value = agnes.cfg.base===AGNES_DEFAULT_BASE ? '' : agnes.cfg.base;
+  $('#agnesError').hidden=true; $('#agnesOk').hidden=true;
+  $('#agnesDialog').showModal();
+  (agnes.cfg.key ? $('#agnesModel') : $('#agnesKey')).focus();
+}
+function readAgnesForm(){
+  const base=$('#agnesBase').value.trim();
+  if(base && !/^https?:\/\//i.test(base)) throw new Error('The base URL must start with https://');
+  return {key:$('#agnesKey').value.trim(), model:$('#agnesModel').value, base:base||AGNES_DEFAULT_BASE};
+}
+function agnesFormMessage(ok, text){ $('#agnesOk').hidden=!ok; $('#agnesError').hidden=ok; (ok?$('#agnesOk'):$('#agnesError')).textContent=text; }
+function saveAgnes(e){
+  e?.preventDefault();
+  try{
+    const cfg=readAgnesForm();
+    if(!cfg.key && cfg.base===AGNES_DEFAULT_BASE) return agnesFormMessage(false, 'Paste your Agnes API key, or set a server proxy URL under Advanced.');
+    const changed=JSON.stringify(cfg)!==JSON.stringify(agnes.cfg);
+    agnes.cfg=cfg; agnes.lastError=null; store.set(AGNES_STORE, cfg); renderAgnesPill();
+    $('#agnesDialog').close();
+    setStatus('Agnes AI is connected. It will coach you after every take.');
+    if(changed && state.result) requestAgnesCoaching(state.result);
+  }catch(err){ agnesFormMessage(false, err.message); }
+}
+async function testAgnes(){
+  let cfg;
+  try{ cfg=readAgnesForm(); }catch(err){ return agnesFormMessage(false, err.message); }
+  if(!cfg.key && cfg.base===AGNES_DEFAULT_BASE) return agnesFormMessage(false, 'Paste your Agnes API key first.');
+  const saved=agnes.cfg; agnes.cfg=cfg;
+  $('#agnesTest').disabled=true; agnesFormMessage(true, 'Talking to Agnes AI…');
+  try{
+    const reply=await agnesChat([{role:'user', content:'Reply with exactly: ready'}], {maxTokens:16, temperature:0, timeoutMs:20000});
+    agnesFormMessage(true, `Connected to ${cfg.model}. Agnes says: “${reply.trim().slice(0,60) || 'ready'}”. Press Save to use it.`);
+  }catch(err){ agnesFormMessage(false, err.message); }
+  finally{ agnes.cfg=saved; $('#agnesTest').disabled=false; }
+}
+
 /* ───────────── UI wiring ───────────── */
 function setStatus(msg){ $('#status').textContent=msg; }
 function setRunning(on, calibrating=false){
@@ -1121,7 +1487,7 @@ function setRunning(on, calibrating=false){
   if(on) $('#results').hidden=true;
   if(on && !calibrating) $('#stop').focus();
 }
-function resetTake(){ state.take=null; state.result=null; $('#results').hidden=true; $('#chart').setAttribute('aria-label','Pitch chart of the melody'); }
+function resetTake(){ agnesTicket++; resetAgnesChat(); state.take=null; state.result=null; $('#results').hidden=true; $('#chart').setAttribute('aria-label','Pitch chart of the melody'); }
 function rescore(){ if(state.take) scoreTake(false); else drawChart(); }
 function applySongTempo(){ const s=currentSong(); $('#bpm').value=s.bpm; $('#bpmOut').textContent=s.bpm; }
 function updateHeadphoneNotice(){
@@ -1161,6 +1527,12 @@ $('#fullMelody').onclick=()=>{ state.range=null; applySongTempo(); resetTake(); 
 $('#calibrate').onclick=calibrate;
 $('#resetLatency').onclick=()=>{ state.latency=null; store.set(LATENCY_KEY, null); updateLatencyText(); setStatus('Back to the estimated audio delay.'); };
 $('#clearHistory').onclick=()=>{ delete state.history[historyKey()]; store.set(HISTORY_KEY, state.history); renderHistory(); };
+$('#agnesPill').onclick=onAgnesPill;
+$('#agnesForm').onsubmit=saveAgnes;
+$('#agnesTest').onclick=testAgnes;
+$('#agnesClose').onclick=()=>$('#agnesDialog').close();
+$('#agnesForget').onclick=()=>{ agnes.cfg={base:AGNES_DEFAULT_BASE, key:'', model:AGNES_DEFAULT_MODEL}; store.set(AGNES_STORE, agnes.cfg); $('#agnesKey').value=''; $('#agnesBase').value=''; renderAgnesPill(); agnesFormMessage(true, 'Key removed from this browser.'); };
+$('#chatForm').onsubmit=e=>{ e.preventDefault(); askAgnes($('#chatInput').value); };
 addEventListener('resize', ()=>drawChart());
 document.fonts?.ready.then(()=>drawChart());
 
@@ -1171,6 +1543,7 @@ updateLatencyText();
 renderHistory();
 renderStreak();
 initBackend();
+renderAgnesPill();
 </script>
 </body>
 </html>
