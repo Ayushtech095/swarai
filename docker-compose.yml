@@ -20,6 +20,8 @@ services:
       SWARAI_JWT_SECRET: ${SWARAI_JWT_SECRET:-dev-only-change-me}
       SWARAI_ENVIRONMENT: ${SWARAI_ENVIRONMENT:-development}
       SWARAI_FRONTEND_DIR: /frontend
+      SWARAI_AGNES_API_KEY: ${SWARAI_AGNES_API_KEY:-}
+      SWARAI_AGNES_MODEL: ${SWARAI_AGNES_MODEL:-agnes-2.5-flash}
     volumes:
       - ./frontend:/frontend:ro
     ports:
